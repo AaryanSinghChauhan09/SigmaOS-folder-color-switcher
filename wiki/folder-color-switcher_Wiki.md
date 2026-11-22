@@ -1,18 +1,18 @@
-# SigmaOS-SigmaOS-folder-color-switcher Component Wiki
+# SigmaOS-folder-color-switcher Component Wiki
 
 ## Overview
-SigmaOS-SigmaOS-folder-color-switcher provides Colour-code folders in the file manager for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
+SigmaOS-folder-color-switcher provides component for the SigmaOS operating system. It demonstrates the subsystem and integration within the SigmaOS ecosystem, following the principles of clear abstraction and deterministic initialization.
 
 ## Principles
-- Single Responsibility
-- SigmaOS-folder-color-switcher Abstraction
-- Fail-Fast on SigmaOS-folder-color-switcher Initialization Errors
-- Deterministic SigmaOS-folder-color-switcher Setup
-- Clear Abstraction Over SigmaOS-folder-color-switcher APIs
-- Composition over Inheritance for SigmaOS-folder-color-switcher extensions
+- **Single Responsibility**: Each component has a single well-defined purpose
+- **SigmaOS-folder-color-switcher Abstraction**: Clear abstraction over the component's APIs and functionality
+- **Fail-Fast on SigmaOS-folder-color-switcher Initialization Errors**: Fail-fast principle for initialization errors
+- **Deterministic SigmaOS-folder-color-switcher Setup**: Deterministic initialization and configuration
+- **Clear Abstraction Over SigmaOS-folder-color-switcher APIs**: Well-defined, clear APIs
+- **Composition over Inheritance for SigmaOS-folder-color-switcher extensions**: Use composition patterns for extensions
 
 ## Architecture
-SigmaOS-SigmaOS-folder-color-switcher follows a SigmaOS-folder-color-switcher pattern:
+SigmaOS-folder-color-switcher follows a SigmaOS-folder-color-switcher pattern:
 - **SigmaOS-folder-color-switcher Core**: Provides SigmaOS-folder-color-switcher support, SigmaOS-folder-color-switcher management, and SigmaOS-folder-color-switcher tracking
 - **Management**: Supports SigmaOS-folder-color-switcher management, SigmaOS-folder-color-switcher configuration, and SigmaOS-folder-color-switcher lifecycle
 - **Tracking**: Supports SigmaOS-folder-color-switcher status, SigmaOS-folder-color-switcher tracking, and SigmaOS-folder-color-switcher lifecycle
@@ -20,10 +20,10 @@ SigmaOS-SigmaOS-folder-color-switcher follows a SigmaOS-folder-color-switcher pa
 
 ## API
 The component provides the following public APIs:
--  - Manage a SigmaOS-folder-color-switcher by given configuration
--  - Register a SigmaOS-folder-color-switcher by given name
--  - Get SigmaOS-folder-color-switcher status and SigmaOS-folder-color-switcher availability
--  - Track SigmaOS-folder-color-switcher management and SigmaOS-folder-color-switcher tracking
+- Manage a SigmaOS-folder-color-switcher by given configuration
+- Register a SigmaOS-folder-color-switcher by given name
+- Get SigmaOS-folder-color-switcher status and SigmaOS-folder-color-switcher availability
+- Track SigmaOS-folder-color-switcher management and SigmaOS-folder-color-switcher tracking
 - Error types for SigmaOS-folder-color-switcher failure scenarios or unsupported SigmaOS-folder-color-switcher types
 
 ## Test Structure (Arrange-Act-ASSERT)
@@ -32,11 +32,8 @@ All tests follow the AAA pattern:
 2. **Act**: Execute the code under test (SigmaOS-folder-color-switcher init, SigmaOS-folder-color-switcher management)
 3. **Assert**: Verify the expected SigmaOS-folder-color-switcher results
 
-Example:
-
-
 ## Development
-- Follows Rust best practices with 
+- Follows best practices with clear abstraction boundaries
 - SigmaOS-folder-color-switcher initialization is best-effort; gracefully degrades on unsupported configurations
 - Comprehensive error types for all SigmaOS-folder-color-switcher failure scenarios
 - Unit tests provided for SigmaOS-folder-color-switcher management and configuration

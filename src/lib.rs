@@ -58,6 +58,53 @@ pub enum MochaColor {
 }
 
 impl MochaColor {
+    /// Canonical lowercase name (matches `parse`).
+    pub fn name(&self) -> &'static str {
+        match self {
+            Self::Rosewater => "rosewater",
+            Self::Flamingo => "flamingo",
+            Self::Pink => "pink",
+            Self::Mauve => "mauve",
+            Self::Red => "red",
+            Self::Peach => "peach",
+            Self::Yellow => "yellow",
+            Self::Green => "green",
+            Self::Teal => "teal",
+            Self::Sky => "sky",
+            Self::Sapphire => "sapphire",
+            Self::Blue => "blue",
+            Self::Lavender => "lavender",
+        }
+    }
+
+    /// Resolve by name or `#rrggbb` hex.
+    pub fn from_any(s: &str) -> Result<Self, FolderColorError> {
+        if let Ok(c) = Self::parse(s) {
+            return Ok(c);
+        }
+        let h = s.trim().to_lowercase();
+        let named: [(&str, Self); 13] = [
+            ("#f5e0dc", Self::Rosewater),
+            ("#f2cdcd", Self::Flamingo),
+            ("#f5c2e7", Self::Pink),
+            ("#cba6f7", Self::Mauve),
+            ("#f38ba8", Self::Red),
+            ("#fab387", Self::Peach),
+            ("#f9e2af", Self::Yellow),
+            ("#a6e3a1", Self::Green),
+            ("#94e2d5", Self::Teal),
+            ("#89dceb", Self::Sky),
+            ("#74c7ec", Self::Sapphire),
+            ("#89b4fa", Self::Blue),
+            ("#b4befe", Self::Lavender),
+        ];
+        named
+            .iter()
+            .find(|(hex, _)| *hex == h)
+            .map(|(_, c)| *c)
+            .ok_or_else(|| FolderColorError::InvalidColorName(s.to_string()))
+    }
+
     pub fn hex(&self) -> &'static str {
         match self {
             Self::Rosewater => "#f5e0dc",

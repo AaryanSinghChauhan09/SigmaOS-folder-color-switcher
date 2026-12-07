@@ -108,7 +108,11 @@ impl FolderColorStore {
         Self::default()
     }
 
-    pub fn set_color(&mut self, path: impl AsRef<Path>, color: MochaColor) -> Result<(), FolderColorError> {
+    pub fn set_color(
+        &mut self,
+        path: impl AsRef<Path>,
+        color: MochaColor,
+    ) -> Result<(), FolderColorError> {
         let p = path.as_ref();
         if p.as_os_str().is_empty() {
             return Err(FolderColorError::EmptyPath);
@@ -123,7 +127,9 @@ impl FolderColorStore {
 
     pub fn remove_color(&mut self, path: impl AsRef<Path>) -> Result<MochaColor, FolderColorError> {
         let p = path.as_ref();
-        self.assignments.remove(p).ok_or_else(|| FolderColorError::PathNotFound(p.display().to_string()))
+        self.assignments
+            .remove(p)
+            .ok_or_else(|| FolderColorError::PathNotFound(p.display().to_string()))
     }
 
     pub fn count_by_color(&self) -> HashMap<MochaColor, usize> {
@@ -159,7 +165,10 @@ mod tests {
         // Assert
         assert_eq!(mauve, Ok(MochaColor::Mauve));
         assert_eq!(teal, Ok(MochaColor::Teal));
-        assert!(matches!(invalid, Err(FolderColorError::InvalidColorName(_))));
+        assert!(matches!(
+            invalid,
+            Err(FolderColorError::InvalidColorName(_))
+        ));
     }
 
     #[test]
@@ -199,9 +208,15 @@ mod tests {
     fn store_remove_and_count_summary() {
         // Arrange
         let mut store = FolderColorStore::new();
-        store.set_color("/home/user/Music", MochaColor::Mauve).unwrap();
-        store.set_color("/home/user/Videos", MochaColor::Mauve).unwrap();
-        store.set_color("/home/user/Pictures", MochaColor::Pink).unwrap();
+        store
+            .set_color("/home/user/Music", MochaColor::Mauve)
+            .unwrap();
+        store
+            .set_color("/home/user/Videos", MochaColor::Mauve)
+            .unwrap();
+        store
+            .set_color("/home/user/Pictures", MochaColor::Pink)
+            .unwrap();
 
         // Act
         let counts = store.count_by_color();
@@ -218,6 +233,9 @@ mod tests {
         // Arrange
         let err = FolderColorError::InvalidColorName("chartreuse".into());
         // Act & Assert
-        assert_eq!(format!("{err}"), "unrecognized Catppuccin Mocha color: 'chartreuse'");
+        assert_eq!(
+            format!("{err}"),
+            "unrecognized Catppuccin Mocha color: 'chartreuse'"
+        );
     }
 }

@@ -1,6 +1,6 @@
 ---
 name: sigmaos-folder-color-switcher-maintenance
-description: Maintain SigmaOS-folder-color-switcher (system): Colour-code folders in the file manager
+description: "Maintain SigmaOS-folder-color-switcher (system): Colour-code folders in the file manager"
 ---
 
 # SigmaOS-folder-color-switcher Maintenance & Parity Skill

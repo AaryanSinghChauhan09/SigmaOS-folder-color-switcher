@@ -4,7 +4,7 @@ Colour-code folders in the file manager
 
 ## Overview
 
-`SigmaOS-folder-color-switcher` is a SigmaOS component repository. It follows the fleet-wide
+`SigmaOS-folder-color-switcher` — Colour-code folders in the file manager. It follows the fleet-wide
 engineering principles: single responsibility, fail-fast errors, secure
 defaults, AAA-tested code, and SigmaOS identity only.
 
